@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Button, Input, Select, SelectItem } from "@heroui/react";
-import { getLocalTimeZone, today } from "@internationalized/date";
 import {
   IconAlertCircle,
   IconAlertTriangle,
@@ -21,7 +20,7 @@ import { SegmentedControl } from "@/components/common/SegmentedControl";
 import { StatTile } from "@/components/common/StatTile";
 import { useAuditLogs } from "@/features/audit/query/audit-queries";
 import { useUsers } from "@/features/users/query/users-queries";
-import { dvToISO, type DateRange } from "@/lib/dateRange";
+import { dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import {
   CATEGORIES,
   codesDeCategorie,
@@ -49,7 +48,7 @@ function codesDuFiltre(f: Filtre): string | undefined {
 
 export function AuditView() {
   const role = useAuthStore((s) => s.user?.role);
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
   const [periode, setPeriode] = useState<DateRange>({ start: now.subtract({ days: 6 }), end: now });
   const [filtre, setFiltre] = useState<Filtre>("tout");
   const [userId, setUserId] = useState<string>("");

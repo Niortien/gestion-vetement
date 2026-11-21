@@ -7,10 +7,8 @@ import { DateRangePicker, Spinner } from "@heroui/react";
 import {
   endOfMonth,
   endOfWeek,
-  getLocalTimeZone,
   startOfMonth,
   startOfWeek,
-  today,
   type DateValue,
 } from "@internationalized/date";
 import { useLocale } from "react-aria";
@@ -19,6 +17,7 @@ import { CurrencyDisplay } from "@/components/common/CurrencyDisplay";
 import { PageHero } from "@/components/common/PageHero";
 import { PageWrapper } from "@/components/common/PageWrapper";
 import { SegmentedControl } from "@/components/common/SegmentedControl";
+import { dvToDate, dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import { StatTile } from "@/components/common/StatTile";
 import { useRecetteHebdomadaire } from "@/features/rapports/query/rapports-queries";
 import { useSortiesList } from "@/features/sorties/query/sorties-queries";
@@ -38,18 +37,9 @@ const RecetteHebdomadaireChart = dynamic(
   }
 );
 
-type DateRange = { start: DateValue; end: DateValue };
-
-function dvToISO(dv: DateValue, endOfDay: boolean): string {
-  const d = dv.toDate(getLocalTimeZone());
-  if (endOfDay) d.setHours(23, 59, 59, 0);
-  else d.setHours(0, 0, 0, 0);
-  return d.toISOString();
-}
-
 function formatRange(range: DateRange): string {
   const fmt = (dv: DateValue) =>
-    dv.toDate(getLocalTimeZone()).toLocaleDateString("fr-FR", {
+    dvToDate(dv).toLocaleDateString("fr-FR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -61,7 +51,7 @@ function formatRange(range: DateRange): string {
 
 export function RecetteHebdomadaireView() {
   const { locale } = useLocale();
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
 
   const presets = useMemo(
     () => [

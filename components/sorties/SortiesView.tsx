@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Button } from "@heroui/react";
-import { getLocalTimeZone, today } from "@internationalized/date";
 import { IconCashBanknote, IconPackageExport, IconPlus, IconReceipt2 } from "@tabler/icons-react";
 import { CountUp } from "@/components/common/CountUp";
 import { CurrencyDisplay } from "@/components/common/CurrencyDisplay";
@@ -12,7 +11,7 @@ import { PeriodFilter } from "@/components/common/PeriodFilter";
 import { SegmentedControl } from "@/components/common/SegmentedControl";
 import { StatTile } from "@/components/common/StatTile";
 import { useSortiesList } from "@/features/sorties/query/sorties-queries";
-import { dvToISO, type DateRange } from "@/lib/dateRange";
+import { dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import { useUiStore } from "@/stores/uiStore";
 import { TypeSortie } from "@/types";
 import { SortiesTable } from "./SortiesTable";
@@ -34,7 +33,7 @@ export function SortiesView() {
   const typeFilter = useUiStore((s) => s.sortieTypeFilter);
   const setTypeFilter = useUiStore((s) => s.setSortieTypeFilter);
 
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
   const [dateRange, setDateRange] = useState<DateRange>({ start: now, end: now });
 
   const params = useMemo(

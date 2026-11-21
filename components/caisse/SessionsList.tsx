@@ -2,30 +2,17 @@
 
 import { Button, DateRangePicker, Spinner } from "@heroui/react";
 import { useMemo, useState } from "react";
-import {
-  getLocalTimeZone,
-  today,
-  type DateValue,
-} from "@internationalized/date";
 import { IconHistory } from "@tabler/icons-react";
 import { EmptyRiver } from "@/components/common/EmptyRiver";
 import { useSessionsList } from "@/features/caisse/query/caisse-queries";
+import { dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import type { Session } from "@/types";
 import { SessionCard } from "./SessionCard";
 import { SessionDetailDrawer } from "./SessionDetailDrawer";
 
-type DateRange = { start: DateValue; end: DateValue };
-
-function dvToISO(dv: DateValue, endOfDay: boolean): string {
-  const d = dv.toDate(getLocalTimeZone());
-  if (endOfDay) d.setHours(23, 59, 59, 0);
-  else d.setHours(0, 0, 0, 0);
-  return d.toISOString();
-}
-
 export function SessionsList() {
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
   const [dateRange, setDateRange] = useState<DateRange | null>(null);
 
   const queryParams = useMemo(

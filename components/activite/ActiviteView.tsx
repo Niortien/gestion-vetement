@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Spinner } from "@heroui/react";
 import { IconArrowRight } from "@tabler/icons-react";
-import { getLocalTimeZone, today, type DateValue } from "@internationalized/date";
+import type { DateValue } from "@internationalized/date";
 import { CurrencyDisplay } from "@/components/common/CurrencyDisplay";
 import { PageHero } from "@/components/common/PageHero";
 import { PageWrapper } from "@/components/common/PageWrapper";
 import { PeriodFilter } from "@/components/common/PeriodFilter";
 import { SegmentedControl } from "@/components/common/SegmentedControl";
-import { dvToISO, type DateRange } from "@/lib/dateRange";
+import { dvToDate, dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import { useVentes, useFluxTresorerie, useTopProduits, useStockValeur, useDepenses } from "@/features/rapports/query/rapports-queries";
 import { useStockAlertes } from "@/features/stock/query/stock-queries";
 import { useResumeJour } from "@/features/caisse/query/caisse-queries";
@@ -52,7 +52,7 @@ const GROUP_BYS: { key: RapportGroupBy; label: string }[] = [
 
 function formatRange(range: DateRange): string {
   const fmt = (dv: DateValue) =>
-    dv.toDate(getLocalTimeZone()).toLocaleDateString("fr-FR", {
+    dvToDate(dv).toLocaleDateString("fr-FR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -75,7 +75,7 @@ export function ActiviteView() {
   const activiteGroupBy = useUiStore((s) => s.activiteGroupBy);
   const setActiviteGroupBy = useUiStore((s) => s.setActiviteGroupBy);
 
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
 
   const [dateRange, setDateRange] = useState<DateRange>({ start: now, end: now });
 

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Button } from "@heroui/react";
-import { getLocalTimeZone, today } from "@internationalized/date";
 import { IconCoins, IconPackageImport, IconPlus, IconTruckDelivery } from "@tabler/icons-react";
 import { CountUp } from "@/components/common/CountUp";
 import { CurrencyDisplay } from "@/components/common/CurrencyDisplay";
@@ -11,7 +10,7 @@ import { PageWrapper } from "@/components/common/PageWrapper";
 import { PeriodFilter } from "@/components/common/PeriodFilter";
 import { StatTile } from "@/components/common/StatTile";
 import { useEntreesList } from "@/features/entrees/query/entrees-queries";
-import { dvToISO, type DateRange } from "@/lib/dateRange";
+import { dvToISO, todayInApp, type DateRange } from "@/lib/dateRange";
 import { EntreesTable } from "./EntreesTable";
 import { EntreeCreatePanel } from "./EntreeCreatePanel";
 
@@ -19,7 +18,7 @@ const isAnnulee = (notes: string | null | undefined) => notes?.includes("[ANNULE
 
 export function EntreesView() {
   const [panelOpen, setPanelOpen] = useState(false);
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
   const [dateRange, setDateRange] = useState<DateRange>({ start: now, end: now });
 
   const params = useMemo(

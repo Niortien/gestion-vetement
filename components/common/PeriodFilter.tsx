@@ -5,15 +5,13 @@ import { DateRangePicker } from "@heroui/react";
 import {
   endOfMonth,
   endOfWeek,
-  getLocalTimeZone,
   startOfMonth,
   startOfWeek,
-  today,
 } from "@internationalized/date";
 import { useLocale } from "react-aria";
 import { SegmentedControl } from "@/components/common/SegmentedControl";
 import type { Tone } from "@/components/common/tone";
-import type { DateRange } from "@/lib/dateRange";
+import { todayInApp, type DateRange } from "@/lib/dateRange";
 
 interface PeriodFilterProps {
   value: DateRange;
@@ -27,7 +25,7 @@ interface PeriodFilterProps {
 /** Sélecteur de période : raccourcis (pastille animée) + sélecteur de plage libre. */
 export function PeriodFilter({ value, onChange, ariaLabel, tone = "accent", extended = false }: PeriodFilterProps) {
   const { locale } = useLocale();
-  const now = useMemo(() => today(getLocalTimeZone()), []);
+  const now = useMemo(() => todayInApp(), []);
 
   const presets = useMemo(() => {
     const base = [
