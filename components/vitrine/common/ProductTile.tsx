@@ -1,5 +1,6 @@
 "use client";
 
+import { SaisonProductHat } from "@/components/vitrine/saison/SaisonProductHat";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Produit } from "@/types";
@@ -73,6 +74,8 @@ export function ProductTile({ produit, className, swingDelay }: ProductTileProps
             </span>
           )}
         </Link>
+
+        <SaisonProductHat className="right-14 md:right-16" />
 
         <div className="pointer-events-none absolute left-2.5 top-2.5 z-[1] flex flex-col items-start gap-1.5">
           {taux !== null && (

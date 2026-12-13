@@ -1,5 +1,6 @@
 "use client";
 
+import { SaisonProductHat } from "@/components/vitrine/saison/SaisonProductHat";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Produit } from "@/types";
@@ -46,6 +47,8 @@ export function ProduitGallery({ produit }: ProduitGalleryProps) {
             </div>
           )}
         </AnimatePresence>
+
+        <SaisonProductHat size="lg" />
 
         {images.length > 1 && (
           <>
