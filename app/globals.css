@@ -728,3 +728,10 @@ input[type="number"] {
   .saison-flake, .saison-spark, .saison-bulb { animation: none !important; }
   .saison-flake, .saison-spark { opacity: 0.55; }
 }
+
+@keyframes saison-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50%      { transform: rotate(7deg); }
+}
+.saison-sway { animation: saison-sway var(--d, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s); transform-origin: top center; }
+@media (prefers-reduced-motion: reduce) { .saison-sway { animation: none !important; } }

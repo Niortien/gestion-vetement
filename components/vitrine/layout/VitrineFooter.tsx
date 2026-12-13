@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getWhatsappUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/common/BrandMark";
+import { SaisonLogoHat } from "@/components/vitrine/saison/SaisonLogoHat";
 
 const LINKS = [
   { href: "/catalogue", label: "Catalogue" },
@@ -24,7 +25,10 @@ export function VitrineFooter() {
     <footer className="pb-28 md:pb-0" style={{ backgroundColor: "#0C0C0E", color: "#fff" }}>
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 py-10 md:px-8 md:py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          <BrandMark onDark className="h-16 self-start md:h-20" />
+          <span className="relative self-start">
+            <BrandMark onDark className="h-16 md:h-20" />
+            <SaisonLogoHat className="scale-150 origin-bottom-left" />
+          </span>
           <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-8 gap-y-3 text-[15px] font-semibold md:flex md:gap-7">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="min-h-11 content-center hover:underline" style={{ textDecorationColor: "#F0B429", textUnderlineOffset: 6 }}>

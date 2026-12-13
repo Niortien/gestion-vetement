@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useSaison } from "@/hooks/useSaison";
+import { PereNoel } from "./SaisonArt";
 import { AMPOULES, ETINCELLES, FLOCONS, type Particule } from "./saisonVisuals";
 
 type VarStyle = CSSProperties & Record<`--${string}`, string>;
@@ -49,6 +50,7 @@ export function SaisonHeroLayer() {
         }}
       />
       {noel && <Guirlande />}
+      {noel && <PereNoel className="absolute bottom-16 right-1 hidden h-52 w-auto opacity-95 xl:block" />}
       {noel
         ? FLOCONS.map((p, i) => <span key={i} className="saison-flake" style={styleParticule(p)} />)
         : ETINCELLES.map((p, i) => (

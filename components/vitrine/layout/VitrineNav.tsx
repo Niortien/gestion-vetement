@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useVitrineStore } from "@/stores/vitrineStore";
+import { SaisonLogoHat } from "@/components/vitrine/saison/SaisonLogoHat";
 import { IconBag, IconStar } from "@/components/vitrine/common/VitrineIcons";
 
 const NAV_LINKS = [
@@ -30,8 +31,9 @@ export function VitrineNav() {
           className="pointer-events-auto flex w-full max-w-5xl items-center gap-2 rounded-full border py-1.5 pl-4 pr-2 shadow-lg md:w-auto md:gap-6 md:pr-3"
           style={{ backgroundColor: "#0C0C0E", borderColor: "rgba(255,255,255,0.16)" }}
         >
-          <Link href="/" aria-label="Dri Valé, accueil" className="shrink-0">
+          <Link href="/" aria-label="Dri Valé, accueil" className="relative shrink-0">
             <BrandMark onDark className="h-9" />
+            <SaisonLogoHat />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-5 md:flex">

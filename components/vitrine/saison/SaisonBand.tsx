@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSaison } from "@/hooks/useSaison";
 import { BANDEAUX } from "./saisonVisuals";
+import { BouleNoel, PereNoel, Renne } from "./SaisonArt";
 
 function Etoile({ color }: { color: string }) {
   return (
@@ -19,8 +20,15 @@ export function SaisonBand() {
   const b = BANDEAUX[saison];
 
   return (
-    <section aria-label={b.titre} data-saison={saison} style={{ background: b.fond, color: "#FFFFFF" }}>
-      <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-5 md:flex-row md:items-center md:gap-6 md:px-8">
+    <section aria-label={b.titre} data-saison={saison} className="relative" style={{ background: b.fond, color: "#FFFFFF" }}>
+      {saison === "noel" && (
+        <>
+          <Renne aria-hidden className="pointer-events-none absolute bottom-0 left-1 hidden h-20 w-auto lg:block" />
+          <PereNoel aria-hidden className="pointer-events-none absolute -top-14 right-2 z-10 hidden h-36 w-auto sm:block lg:right-8" />
+          <BouleNoel aria-hidden couleur="#F0B429" className="saison-sway pointer-events-none absolute right-40 top-0 hidden h-auto w-5 lg:block" />
+        </>
+      )}
+      <div className={`mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-5 md:flex-row md:items-center md:gap-6 md:px-8 ${saison === "noel" ? "lg:pl-40 sm:pr-32 lg:pr-48" : ""}`}>
         <span className="flex shrink-0 items-center gap-2.5">
           <Etoile color={b.accent} />
           <strong className="text-xl font-extrabold uppercase tracking-[0.06em]" style={{ fontFamily: "var(--font-hero-poster), sans-serif" }}>
