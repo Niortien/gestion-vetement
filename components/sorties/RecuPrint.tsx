@@ -6,6 +6,8 @@ import { ModePaiement } from "@/types";
 import { formatDateFr } from "@/lib/dateUtils";
 import { useAuthStore } from "@/stores/authStore";
 import { getBoutiqueContact } from "@/lib/boutiqueConfig";
+import { TICKET_MESSAGES } from "@/lib/saison";
+import { useSaison } from "@/hooks/useSaison";
 
 export interface RecuLigne {
   produitNom: string;
@@ -83,6 +85,8 @@ export function RecuPrint({
 }: RecuPrintProps) {
   const boutiqueName = useAuthStore((s) => s.user?.boutiqueName ?? null);
   const contact = getBoutiqueContact(boutiqueName);
+  const saison = useSaison();
+  const messageSaison = saison ? TICKET_MESSAGES[saison] : null;
 
   const now = new Date();
   const isFeteIndependance = now.getMonth() === 7 && (now.getDate() === 7 || now.getDate() === 8);
@@ -162,6 +166,11 @@ export function RecuPrint({
         <div style={{ borderTop: "1px dashed #000", margin: "4px 0" }} />
         <div style={{ textAlign: "center", fontSize: 9 }}>Merci pour votre achat !</div>
         <div style={{ textAlign: "center", fontSize: 9, fontStyle: "italic" }}>Sortez toujours bien habillé</div>
+        {messageSaison && (
+          <div style={{ textAlign: "center", fontSize: 10, fontWeight: "bold", marginTop: 4 }}>
+            {messageSaison}
+          </div>
+        )}
         {isFeteIndependance && (
           <div style={{ textAlign: "center", fontSize: 10, fontWeight: "bold", marginTop: 4, letterSpacing: 1 }}>
             🇨🇮 Bonne fête d&apos;indépendance ! 🇨🇮
@@ -282,6 +291,9 @@ export function RecuPrint({
               <div className="my-2 border-t border-dashed border-gray-300" />
               <p className="text-center text-[10px] text-gray-500">Merci pour votre achat !</p>
               <p className="text-center text-[10px] italic text-gray-400">Sortez toujours bien habillé</p>
+              {messageSaison && (
+                <p className="mt-1 text-center text-[11px] font-bold text-red-700">{messageSaison}</p>
+              )}
               {isFeteIndependance && (
                 <p className="mt-1 text-center text-[11px] font-bold text-orange-600">
                   🇨🇮 Bonne fête d&apos;indépendance ! 🇨🇮

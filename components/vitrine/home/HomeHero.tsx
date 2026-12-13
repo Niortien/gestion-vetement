@@ -11,6 +11,7 @@ import { HeroRotatingWord } from "./hero/HeroRotatingWord";
 import { HeroStage } from "./hero/HeroStage";
 import { HeroTicker } from "./hero/HeroTicker";
 import { HeroLookbookBadge } from "./hero/HeroLookbookBadge";
+import { SaisonHeroLayer } from "@/components/vitrine/saison/SaisonHeroLayer";
 import { IconArrowDown, IconArrowRight } from "./hero/HeroIcons";
 import {
   HERO_CATEGORIES,
@@ -62,6 +63,8 @@ export function HomeHero() {
             "radial-gradient(60% 55% at 85% 20%, rgba(240,180,41,0.18), transparent 70%), radial-gradient(50% 50% at 5% 95%, rgba(167,139,250,0.14), transparent 70%), linear-gradient(160deg, #1A1620 0%, #121014 55%, #0F1114 100%)",
         }}
       />
+
+      <SaisonHeroLayer />
 
       <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 pb-12 pt-28 md:min-h-[calc(100svh-52px)] md:grid-cols-[1.05fr_0.95fr] md:gap-12 md:px-14 md:pb-10">
         <div className="flex flex-col items-start">

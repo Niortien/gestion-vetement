@@ -692,3 +692,39 @@ input[type="number"] {
 }
 [data-vitrine] .input-field::placeholder { color: var(--v-dim); }
 [data-vitrine] .input-field:focus { outline: none; border-color: var(--v-text); }
+
+/* ── Thème saisonnier (Noël / Nouvel An) — décor du héros d'accueil ─────────────────────────────
+   Piloté par lib/saison.ts. Particules purement décoratives, désactivées sous prefers-reduced-motion. */
+@keyframes saison-fall {
+  0%   { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: var(--o, 0.8); }
+  100% { transform: translate3d(var(--dx, 24px), 108vh, 0) rotate(240deg); opacity: 0; }
+}
+@keyframes saison-rise {
+  0%   { transform: translate3d(0, 4vh, 0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0px), -70vh, 0) scale(1.1); opacity: 0; }
+}
+@keyframes saison-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50%      { opacity: 1;    transform: scale(1.15); }
+}
+.saison-flake, .saison-spark {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  animation-duration: var(--d);
+  animation-delay: var(--delay);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  will-change: transform, opacity;
+}
+.saison-flake { border-radius: 9999px; background: #fff; animation-name: saison-fall; }
+.saison-spark { top: auto; bottom: 0; animation-name: saison-rise; animation-timing-function: ease-out; }
+.saison-bulb  { animation: saison-twinkle var(--d, 2.4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .saison-flake, .saison-spark, .saison-bulb { animation: none !important; }
+  .saison-flake, .saison-spark { opacity: 0.55; }
+}
