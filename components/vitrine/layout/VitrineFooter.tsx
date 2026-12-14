@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getWhatsappUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/common/BrandMark";
+import { useConsentStore } from "@/stores/consentStore";
 import { SaisonLogoHat } from "@/components/vitrine/saison/SaisonLogoHat";
 
 const LINKS = [
@@ -20,6 +21,7 @@ const BOUTIQUES = [
 /** Pied de page encre : logo, liens, les deux boutiques, paiements. Le noir appartient à la marque. */
 export function VitrineFooter() {
   const waUrl = getWhatsappUrl("Bonjour Dri Valé, j'ai une question !");
+  const reopenCookies = useConsentStore((s) => s.reopen);
 
   return (
     <footer className="pb-28 md:pb-0" style={{ backgroundColor: "#0C0C0E", color: "#fff" }}>
@@ -70,7 +72,17 @@ export function VitrineFooter() {
           </div>
         </div>
 
-        <p className="text-[13px]" style={{ color: "#A8A8AE" }}>© 2026 Dri Valé, Yopougon. Sortez toujours bien habillé.</p>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <p className="text-[13px]" style={{ color: "#A8A8AE" }}>© 2026 Dri Valé, Yopougon. Sortez toujours bien habillé.</p>
+          <button
+            type="button"
+            onClick={reopenCookies}
+            className="min-h-11 text-[13px] font-semibold underline underline-offset-4 outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            style={{ color: "#D4D4D8" }}
+          >
+            Gérer les cookies
+          </button>
+        </div>
       </div>
     </footer>
   );

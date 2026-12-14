@@ -1,13 +1,17 @@
+"use client";
+
 import Script from "next/script";
+import { useAnalyticsConsent } from "@/hooks/useAnalyticsConsent";
 import { getGtmId } from "@/lib/analytics";
 
 /**
  * Google Tag Manager : script chargé après l'hydratation + repli <noscript> (à placer au début du <body>).
- * N'affiche rien si l'identifiant de conteneur est invalide.
+ * Chargé seulement après consentement du visiteur. N'affiche rien si l'identifiant de conteneur est invalide.
  */
 export function GoogleTagManager() {
   const gtmId = getGtmId();
-  if (!gtmId) return null;
+  const consent = useAnalyticsConsent();
+  if (!gtmId || !consent) return null;
 
   return (
     <>
