@@ -30,7 +30,7 @@ export interface GuideVideo {
 
 /** Durées réelles des vidéos rendues. */
 const DUREES_VIDEOS: Record<string, string> = {
-  caisse: "29 s", sorties: "34 s", entrees: "29 s", stock: "24 s", produits: "29 s", promotions: "24 s",
+  caisse: "31 s", sorties: "36 s", entrees: "33 s", stock: "26 s", produits: "33 s", promotions: "28 s",
 };
 
 /** Convention : la vidéo du chapitre `caisse` est `public/guide/videos/caisse.mp4`. */
@@ -39,7 +39,7 @@ export const videoDuChapitre = (id: string): GuideVideo => ({
   duree: DUREES_VIDEOS[id],
 });
 
-export const VIDEO_JOURNEE_TYPE: GuideVideo = { src: "/guide/videos/journee-type.mp4", duree: "34 s" };
+export const VIDEO_JOURNEE_TYPE: GuideVideo = { src: "/guide/videos/journee-type.mp4", duree: "36 s" };
 
 export interface GuideSection {
   id: string;
