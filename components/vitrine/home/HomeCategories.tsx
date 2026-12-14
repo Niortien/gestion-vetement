@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useVitrineCategories, useVitrineProduits } from "@/features/vitrine/query/vitrine-queries";
 import { HoverImageList, type HoverImageListItem } from "@/components/vitrine/common/HoverImageList";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
 
 const MAX_ROWS = 8;
 
@@ -41,8 +42,9 @@ export function HomeCategories() {
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 py-16 md:px-8 md:py-20">
-      <h2 className="v-t1">
+      <h2 className="v-t1 relative">
         Les rayons
+        <SaisonTitreBonnet />
       </h2>
       <HoverImageList items={items} className="mt-8" />
     </section>

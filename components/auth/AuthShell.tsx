@@ -9,6 +9,9 @@ import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { motionDurations, motionEasing } from "@/lib/motionVariants";
+import { SaisonGuirlande } from "@/components/common/saison/SaisonGuirlande";
+import { SaisonLogoHat } from "@/components/common/saison/SaisonLogoHat";
+import { AuthSaisonPanneau } from "./AuthSaisonDecor";
 
 const HIGHLIGHTS = [
   { icon: IconBoxSeam, text: "Stock par taille et par couleur, entrées et sorties tracées" },
@@ -32,9 +35,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
           className="object-cover opacity-30"
         />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,var(--sidebar-bg)_0%,transparent_45%,var(--sidebar-bg)_100%)]" />
+        <AuthSaisonPanneau />
 
         <div className="relative">
           <BrandMark onDark className="h-16" />
+          <SaisonLogoHat className="scale-150 origin-bottom-left" />
         </div>
 
         <motion.div
@@ -77,11 +82,13 @@ export function AuthShell({ children }: { children: ReactNode }) {
       </aside>
 
       <main className="relative flex flex-col items-center justify-center gap-6 px-4 py-10 md:px-8">
+        <SaisonGuirlande taille="sm" className="absolute inset-x-0 top-0" />
         <div className="absolute right-4 top-4">
           <ThemeToggle />
         </div>
-        <div className="lg:hidden">
+        <div className="relative lg:hidden">
           <BrandMark className="h-12" />
+          <SaisonLogoHat />
         </div>
         <div className="w-full max-w-md">{children}</div>
       </main>

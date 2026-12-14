@@ -12,6 +12,7 @@ import { HeroStage } from "./hero/HeroStage";
 import { HeroTicker } from "./hero/HeroTicker";
 import { HeroLookbookBadge } from "./hero/HeroLookbookBadge";
 import { SaisonHeroLayer } from "@/components/vitrine/saison/SaisonHeroLayer";
+import { SaisonHeroStageDeco } from "@/components/vitrine/saison/SaisonHeroStageDeco";
 import { IconArrowDown, IconArrowRight } from "./hero/HeroIcons";
 import {
   HERO_CATEGORIES,
@@ -173,6 +174,7 @@ export function HomeHero() {
         </div>
 
         <motion.div {...rise(0.29)} className="relative mx-auto w-full max-w-[420px] md:max-w-[500px] md:justify-self-center">
+          <SaisonHeroStageDeco />
           <HeroStage categories={HERO_CATEGORIES} index={category} />
           <HeroLookbookBadge />
         </motion.div>

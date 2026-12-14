@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useVitrineCategories, useVitrineProduits } from "@/features/vitrine/query/vitrine-queries";
 import { ProductTile } from "@/components/vitrine/common/ProductTile";
 import { ProductCell, ProductGrid } from "@/components/vitrine/common/ProductRail";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
 
 const PAGE_SIZE = 24;
 
@@ -41,8 +42,9 @@ export function HomeCollection() {
   return (
     <section className="py-12 md:py-20" aria-labelledby="collection-titre">
       <div className="mx-auto flex max-w-[1280px] items-baseline justify-between gap-4 px-5 md:px-8">
-        <h2 id="collection-titre" className="v-t1">
+        <h2 id="collection-titre" className="v-t1 relative">
           Toute la collection
+          <SaisonTitreBonnet />
         </h2>
         <p className="text-sm" style={{ color: "var(--v-muted)" }} aria-live="polite">
           {isLoading ? "Chargement…" : `${total} pièce${total > 1 ? "s" : ""}`}

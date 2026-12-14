@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getWhatsappUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/common/BrandMark";
 import { useConsentStore } from "@/stores/consentStore";
-import { SaisonLogoHat } from "@/components/vitrine/saison/SaisonLogoHat";
+import { SaisonLogoHat } from "@/components/common/saison/SaisonLogoHat";
 
 const LINKS = [
   { href: "/catalogue", label: "Catalogue" },
