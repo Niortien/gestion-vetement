@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useSaison } from "@/hooks/useSaison";
-import { PereNoel } from "./SaisonArt";
+import { NoelImage } from "@/components/common/saison/NoelImage";
 import { AMPOULES, ETINCELLES, FLOCONS, type Particule } from "./saisonVisuals";
 
 type VarStyle = CSSProperties & Record<`--${string}`, string>;
@@ -31,7 +31,7 @@ function Guirlande() {
 }
 
 /**
- * Décor festif du héros d'accueil (fond, derrière le contenu) : guirlande + neige à Noël,
+ * Décor festif du héros d'accueil (fond, derrière le contenu) : guirlande lumineuse, neige et renne à Noël,
  * étincelles dorées au Nouvel An. Rien n'est rendu hors période, ni côté serveur.
  */
 export function SaisonHeroLayer() {
@@ -50,7 +50,12 @@ export function SaisonHeroLayer() {
         }}
       />
       {noel && <Guirlande />}
-      {noel && <PereNoel className="absolute bottom-16 right-1 hidden h-52 w-auto opacity-95 xl:block" />}
+      {noel && (
+        <div className="absolute bottom-16 right-2 hidden items-end gap-1 xl:flex">
+          <NoelImage nom="cadeau" className="h-12 w-auto" sizes="56px" />
+          <NoelImage nom="renne" className="h-28 w-auto -scale-x-100" sizes="128px" />
+        </div>
+      )}
       {noel
         ? FLOCONS.map((p, i) => <span key={i} className="saison-flake" style={styleParticule(p)} />)
         : ETINCELLES.map((p, i) => (

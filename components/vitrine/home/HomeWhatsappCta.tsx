@@ -2,6 +2,7 @@
 
 import { IconWhatsapp } from "@/components/vitrine/common/VitrineIcons";
 import { getWhatsappUrl } from "@/lib/whatsapp";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
 
 const waUrl = getWhatsappUrl("Bonjour Dri Valé, je veux passer une commande");
 
@@ -15,8 +16,9 @@ export function HomeWhatsappCta() {
   return (
     <section className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 pb-16 pt-16 md:flex-row md:gap-12 md:px-8 md:pb-24 md:pt-24" aria-labelledby="cta-titre">
       <div className="flex flex-1 flex-col items-start gap-4">
-        <h2 id="cta-titre" className="v-t0">
+        <h2 id="cta-titre" className="v-t0 relative">
           Tu l&rsquo;as vue ? Commande-la.
+          <SaisonTitreBonnet />
         </h2>
         <p className="max-w-[460px] text-[17px] leading-relaxed" style={{ color: "var(--v-muted)" }}>
           Envoie-nous la pièce, ta taille et ton quartier directement sur WhatsApp. On te répond pour la remise et le paiement.

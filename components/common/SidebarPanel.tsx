@@ -11,6 +11,8 @@ import { useLogout } from "@/features/auth/mutation/auth-mutations";
 import { findActiveHref, type NavSection } from "@/lib/navigation";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
+import { SaisonLogoHat } from "@/components/common/saison/SaisonLogoHat";
+import { SaisonAtelierScene } from "@/components/common/saison/SaisonAtelierScene";
 
 interface SidebarPanelProps {
   sections: NavSection[];
@@ -50,9 +52,10 @@ export function SidebarPanel({
           href={homeHref}
           onClick={onNavigate}
           aria-label="Dri Valé — accueil"
-          className="rounded-md focus-visible:outline-sidebar-accent"
+          className="relative rounded-md focus-visible:outline-sidebar-accent"
         >
           <BrandMark onDark />
+          <SaisonLogoHat />
         </Link>
         {closeSlot}
       </div>
@@ -111,6 +114,7 @@ export function SidebarPanel({
             </div>
           </div>
         )}
+        <SaisonAtelierScene />
         {footerTop}
         <ThemeToggle onDark />
         <Link

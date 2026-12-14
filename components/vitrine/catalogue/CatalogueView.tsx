@@ -6,6 +6,7 @@ import { CatalogueHero } from "./CatalogueHero";
 import { CatalogueFilters } from "./CatalogueFilters";
 import { CatalogueGrid } from "./CatalogueGrid";
 import { CatalogueWhatsappBanner } from "./CatalogueWhatsappBanner";
+import { SaisonGuirlande } from "@/components/common/saison/SaisonGuirlande";
 
 export function CatalogueView() {
   const [search, setSearch]         = useState("");
@@ -25,6 +26,7 @@ export function CatalogueView() {
 
   return (
     <>
+      <SaisonGuirlande className="-mb-8 md:-mb-10" />
       <CatalogueHero total={total} search={search} onSearch={setSearch} />
       <CatalogueFilters
         categories={categories}

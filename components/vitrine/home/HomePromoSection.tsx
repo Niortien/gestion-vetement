@@ -5,6 +5,7 @@ import { useVitrineProduits } from "@/features/vitrine/query/vitrine-queries";
 import { ProductTile } from "@/components/vitrine/common/ProductTile";
 import { ProductCell, ProductGrid } from "@/components/vitrine/common/ProductRail";
 import { IconArrow } from "@/components/vitrine/common/VitrineIcons";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
 
 /** Promotions du moment : le prix barré ancre le prix, le rouge est réservé à ce qui est réellement en promo. */
 export function HomePromoSection() {
@@ -17,8 +18,9 @@ export function HomePromoSection() {
     <section className="py-16 md:py-20">
       <div className="mx-auto flex max-w-[1280px] items-end justify-between gap-4 px-5 md:px-8">
         <div>
-          <h2 className="v-t1">
+          <h2 className="v-t1 relative">
             Prix baissés
+            <SaisonTitreBonnet />
           </h2>
           {!isLoading && (
             <p className="mt-2 text-sm" style={{ color: "var(--v-muted)" }}>

@@ -10,6 +10,7 @@ import { BOUTIQUE_ADMIN_NAV, BOUTIQUE_NAV } from "@/lib/navigation";
 import { BoutiqueIdentity } from "@/components/common/BoutiqueIdentity";
 import { BrandMark } from "@/components/common/BrandMark";
 import { SidebarPanel } from "@/components/common/SidebarPanel";
+import { SaisonLogoHat } from "@/components/common/saison/SaisonLogoHat";
 
 /** Barre haute + tiroir de navigation sous `lg`. */
 export function MobileNav() {
@@ -33,7 +34,10 @@ export function MobileNav() {
     <>
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-4 py-2.5 lg:hidden">
         <div className="flex min-w-0 items-center gap-3">
-          <BrandMark onDark className="h-10" />
+          <span className="relative shrink-0">
+            <BrandMark onDark className="h-10" />
+            <SaisonLogoHat />
+          </span>
           {boutiqueName && (
             <span className="max-w-[40vw] truncate rounded-full bg-sidebar-hover px-2.5 py-1 text-xs font-semibold text-sidebar-text">
               {boutiqueName}

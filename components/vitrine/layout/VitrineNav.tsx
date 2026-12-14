@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useVitrineStore } from "@/stores/vitrineStore";
-import { SaisonLogoHat } from "@/components/vitrine/saison/SaisonLogoHat";
+import { SaisonLogoHat } from "@/components/common/saison/SaisonLogoHat";
 import { IconBag, IconStar } from "@/components/vitrine/common/VitrineIcons";
 
 const NAV_LINKS = [

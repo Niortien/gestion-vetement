@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
+import { SaisonProductHat } from "@/components/vitrine/saison/SaisonProductHat";
 
 const PHOTOS = [
   { src: "/images/dri_style/client-sacs-drivale.jpg", alt: "Client avec ses sacs Dri Valé devant la boutique", offset: false },
@@ -14,8 +16,9 @@ export function HomeLookbookBand() {
       <div className="rounded-[28px] py-8 md:rounded-[34px] md:py-11" style={{ backgroundColor: "#0C0C0E", color: "#fff" }}>
         <div className="flex flex-col gap-5 px-5 md:flex-row md:items-end md:justify-between md:px-11">
           <div>
-            <h2 id="lookbook-band-titre" className="v-t1">
+            <h2 id="lookbook-band-titre" className="v-t1 relative">
               Ils sortent bien habillés
+              <SaisonTitreBonnet />
             </h2>
             <p className="mt-2.5 text-[15px] md:text-base" style={{ color: "#C9C9CE" }}>
               Les clients de Dri Valé, photographiés en boutique.
@@ -43,6 +46,7 @@ export function HomeLookbookBand() {
                   <span aria-hidden className="absolute left-1/2 top-[-20px] ml-[-9px] h-[15px] w-[18px] rounded-t-[12px] border-[2.5px] border-b-0 border-white" />
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] md:rounded-[18px]">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 260px, 150px" className="object-cover" />
+                    <SaisonProductHat />
                   </div>
                 </figure>
               </li>

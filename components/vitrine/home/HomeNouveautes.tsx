@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { useVitrineProduits } from "@/features/vitrine/query/vitrine-queries";
 import { ProductTile } from "@/components/vitrine/common/ProductTile";
 import { ProductRail } from "@/components/vitrine/common/ProductRail";
+import { SaisonTitreBonnet } from "@/components/common/saison/SaisonLogoHat";
 
 const MAX = 10;
 
@@ -22,8 +23,9 @@ export function HomeNouveautes() {
   return (
     <section className="mx-auto max-w-[1280px] px-5 pt-16 md:px-8 md:pt-20" aria-labelledby="nouveautes-titre">
       <div className="mb-5 flex items-end justify-between gap-4">
-        <h2 id="nouveautes-titre" className="v-t1">
+        <h2 id="nouveautes-titre" className="v-t1 relative">
           Nouveautés
+          <SaisonTitreBonnet />
         </h2>
         <Link href="/catalogue" className="v-link min-h-11 content-center text-sm md:text-base">
           Tout le catalogue

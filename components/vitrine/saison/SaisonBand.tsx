@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useSaison } from "@/hooks/useSaison";
+import { BouleNoel } from "@/components/common/saison/SaisonArt";
+import { NoelImage } from "@/components/common/saison/NoelImage";
 import { BANDEAUX } from "./saisonVisuals";
-import { BouleNoel, PereNoel, Renne } from "./SaisonArt";
 
 function Etoile({ color }: { color: string }) {
   return (
@@ -13,22 +14,43 @@ function Etoile({ color }: { color: string }) {
   );
 }
 
+/** Boules accrochées au bord haut du bandeau de Noël (position, taille, couleur, visibles dès le mobile ou non). */
+const BOULES_BANDEAU = [
+  { at: "6%", w: "w-4", c: "#F0B429", mobile: true },
+  { at: "22%", w: "w-5", c: "#E9E4DA", mobile: false },
+  { at: "38%", w: "w-4", c: "#1FA971", mobile: true },
+  { at: "54%", w: "w-5", c: "#F0B429", mobile: false },
+  { at: "70%", w: "w-4", c: "#E9E4DA", mobile: false },
+] as const;
+
 /** Bandeau de vœux sous le héros : Noël jusqu'au 25 décembre, Nouvel An ensuite. Absent hors période. */
 export function SaisonBand() {
   const saison = useSaison();
   if (!saison) return null;
   const b = BANDEAUX[saison];
+  const noel = saison === "noel";
 
   return (
     <section aria-label={b.titre} data-saison={saison} className="relative" style={{ background: b.fond, color: "#FFFFFF" }}>
-      {saison === "noel" && (
-        <>
-          <Renne aria-hidden className="pointer-events-none absolute bottom-0 left-1 hidden h-20 w-auto lg:block" />
-          <PereNoel aria-hidden className="pointer-events-none absolute -top-14 right-2 z-10 hidden h-36 w-auto sm:block lg:right-8" />
-          <BouleNoel aria-hidden couleur="#F0B429" className="saison-sway pointer-events-none absolute right-40 top-0 hidden h-auto w-5 lg:block" />
-        </>
+      {noel && (
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          {BOULES_BANDEAU.map((boule, i) => (
+            <BouleNoel
+              key={boule.at}
+              couleur={boule.c}
+              className={`saison-sway absolute top-0 h-auto ${boule.w} ${boule.mobile ? "" : "hidden md:block"}`}
+              style={{ left: boule.at, "--d": `${3.5 + i * 0.4}s`, "--delay": `${-i * 0.7}s` } as React.CSSProperties}
+            />
+          ))}
+          <NoelImage nom="renne" className="absolute bottom-0 left-2 hidden h-20 w-auto lg:block" sizes="96px" />
+          <NoelImage nom="cadeau" className="absolute bottom-1 left-24 hidden h-10 w-auto lg:block" sizes="48px" />
+          <NoelImage nom="cadeau" className="absolute bottom-2 right-3 h-9 w-auto sm:hidden" sizes="48px" />
+          <NoelImage nom="pereNoel" className="saison-bob absolute bottom-10 right-3 h-16 w-auto sm:-top-12 sm:bottom-auto sm:right-4 sm:h-32 lg:right-10" sizes="128px" />
+        </div>
       )}
-      <div className={`mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-5 md:flex-row md:items-center md:gap-6 md:px-8 ${saison === "noel" ? "lg:pl-40 sm:pr-32 lg:pr-48" : ""}`}>
+      <div
+        className={`relative mx-auto flex max-w-[1280px] flex-col items-start gap-3 px-5 py-5 md:flex-row md:items-center md:gap-6 md:px-8 ${noel ? "pr-24 sm:pr-40 lg:pl-40 lg:pr-48" : ""}`}
+      >
         <span className="flex shrink-0 items-center gap-2.5">
           <Etoile color={b.accent} />
           <strong className="text-xl font-extrabold uppercase tracking-[0.06em]" style={{ fontFamily: "var(--font-hero-poster), sans-serif" }}>

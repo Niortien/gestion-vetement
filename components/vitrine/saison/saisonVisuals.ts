@@ -27,6 +27,8 @@ function genererParticules(n: number, base: { sMin: number; sMax: number; dMin: 
 
 export const FLOCONS: Particule[] = genererParticules(26, { sMin: 3, sMax: 8, dMin: 9, dMax: 18 });
 export const ETINCELLES: Particule[] = genererParticules(22, { sMin: 3, sMax: 7, dMin: 6, dMax: 12 });
+/** Flocons 3D qui tombent sur toute la vitrine pendant Noël : peu nombreux, lents, assez grands pour être vus. */
+export const FLOCONS_SITE: Particule[] = genererParticules(14, { sMin: 12, sMax: 22, dMin: 12, dMax: 22 });
 
 /** Ampoules de la guirlande de Noël (rouge, or, vert en alternance). */
 export const AMPOULES: ReadonlyArray<string> = ["#FF4D5E", "#F0B429", "#34D399", "#F0B429", "#FF4D5E", "#34D399"];

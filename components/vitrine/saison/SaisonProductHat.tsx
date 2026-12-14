@@ -1,19 +1,19 @@
 "use client";
 
 import { useSaison } from "@/hooks/useSaison";
-import { ChapeauNoel } from "./SaisonArt";
+import { NoelImage } from "@/components/common/saison/NoelImage";
 
 /**
- * Bonnet de Père Noël posé dans le coin haut-droit d'une photo produit (parent `relative`).
+ * Bonnet de Père Noël posé dans le coin haut-droit d'une photo (produit ou lookbook, parent `relative`).
  * Décoratif, non interactif, uniquement pendant Noël.
  */
 export function SaisonProductHat({ size = "md", className = "right-1" }: { size?: "md" | "lg"; className?: string }) {
   const saison = useSaison();
   if (saison !== "noel") return null;
-  const dim = size === "lg" ? "w-16 md:w-24" : "w-11 md:w-14";
+  const dim = size === "lg" ? "w-24 md:w-32" : "w-14 md:w-[72px]";
   return (
-    <span aria-hidden data-saison-hat className={`pointer-events-none absolute top-0 z-[2] rotate-[14deg] ${className}`}>
-      <ChapeauNoel className={`${dim} h-auto drop-shadow-md`} />
+    <span aria-hidden data-saison-hat className={`pointer-events-none absolute top-1 z-[2] rotate-[14deg] ${className}`}>
+      <NoelImage nom="bonnet" className={`${dim} h-auto drop-shadow-md`} sizes={size === "lg" ? "128px" : "72px"} />
     </span>
   );
 }

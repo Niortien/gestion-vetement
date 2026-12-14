@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePublicLookbookPhotos } from "@/features/lookbook-photos/query/public-lookbook-photos-queries";
 import { ProductCell, ProductGrid } from "@/components/vitrine/common/ProductRail";
+import { SaisonProductHat } from "@/components/vitrine/saison/SaisonProductHat";
 
 interface LookItem {
   id: string;
@@ -41,6 +42,7 @@ export function LookbookRack() {
             <figure className="v-hang v-swing" style={{ animationDelay: `${0.2 + Math.min(i, 6) * 0.1}s` }}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl" style={{ backgroundColor: "var(--v-s2)" }}>
                 <Image src={it.src} alt={it.alt} fill unoptimized={it.remote} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                <SaisonProductHat />
               </div>
               <figcaption className="mt-2 text-[13px]" style={{ color: "var(--v-muted)" }}>
                 {it.caption}
