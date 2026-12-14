@@ -7,7 +7,7 @@ import { APP_TIMEZONE } from "./dateRange";
  *
  * Calendrier (bornes incluses, mois 1–12) :
  *  - Noël       : 1er décembre → 25 décembre
- *  - Nouvel An  : 26 décembre → 10 janvier
+ *  - Nouvel An  : 26 décembre → 20 janvier
  *  - sinon      : null (aucun visuel ni message saisonnier)
  */
 export type Saison = "noel" | "nouvel-an";
@@ -21,7 +21,7 @@ export const NOEL_DEBUT: JourCalendaire = { month: 12, day: 1 };
 export const NOEL_FIN: JourCalendaire = { month: 12, day: 25 };
 export const NOUVEL_AN_DEBUT: JourCalendaire = { month: 12, day: 26 };
 /** Fin du thème Nouvel An (début janvier, année suivante). */
-export const NOUVEL_AN_FIN: JourCalendaire = { month: 1, day: 10 };
+export const NOUVEL_AN_FIN: JourCalendaire = { month: 1, day: 20 };
 
 /** Message imprimé / affiché en pied de ticket. */
 export const TICKET_MESSAGES: Record<Saison, string> = {

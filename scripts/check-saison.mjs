@@ -26,7 +26,8 @@ const cas = [
   ["2026-12-31T23:59:59Z", "nouvel-an"],
   ["2027-01-01T00:00:00Z", "nouvel-an"],
   ["2027-01-10T23:59:59Z", "nouvel-an"],
-  ["2027-01-11T00:00:00Z", null],
+  ["2027-01-20T23:59:59Z", "nouvel-an"],
+  ["2027-01-21T00:00:00Z", null],
   ["2026-06-15T12:00:00Z", null],
   // Appareil à UTC+14 / UTC-11 : seul l'instant compte (25/12 23:00Z reste Noël malgré le 26/12 local à Kiritimati).
   ["2026-12-25T23:00:00Z", "noel"],

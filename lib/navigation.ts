@@ -1,5 +1,6 @@
 import {
   IconActivity,
+  IconBook2,
   IconBoxSeam,
   IconChartDots3,
   IconBuildingStore,
@@ -56,6 +57,10 @@ export const BOUTIQUE_NAV: NavSection[] = [
       { href: "/admin/categories", label: "Catégories", icon: IconCategory2 },
       { href: "/promotions", label: "Promotions", icon: IconRosetteDiscount },
     ],
+  },
+  {
+    label: "Aide",
+    items: [{ href: "/guide", label: "Guide", icon: IconBook2 }],
   },
 ];
 

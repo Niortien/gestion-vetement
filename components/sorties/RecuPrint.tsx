@@ -8,6 +8,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { getBoutiqueContact } from "@/lib/boutiqueConfig";
 import { TICKET_MESSAGES } from "@/lib/saison";
 import { useSaison } from "@/hooks/useSaison";
+import { RecuDecoPied, RecuDecoTete } from "./RecuSaisonDeco";
 
 export interface RecuLigne {
   produitNom: string;
@@ -105,6 +106,7 @@ export function RecuPrint({
       {/* Zone d'impression — hors modal, visible uniquement @media print */}
       <div id="recu-print-root" aria-hidden="true" style={{ display: "none" }}>
         <div style={{ textAlign: "center", marginBottom: 4 }}>
+          {saison && <RecuDecoTete saison={saison} mono />}
           <div style={{ fontSize: 15, fontWeight: "bold", letterSpacing: 3 }}>DRI VALÉ</div>
           {boutiqueName && (
             <div style={{ fontSize: 10, fontWeight: "bold", marginTop: 1 }}>{boutiqueName}</div>
@@ -171,6 +173,7 @@ export function RecuPrint({
             {messageSaison}
           </div>
         )}
+        {saison && <RecuDecoPied saison={saison} mono />}
         {isFeteIndependance && (
           <div style={{ textAlign: "center", fontSize: 10, fontWeight: "bold", marginTop: 4, letterSpacing: 1 }}>
             🇨🇮 Bonne fête d&apos;indépendance ! 🇨🇮
@@ -210,6 +213,7 @@ export function RecuPrint({
             <div className="rounded-lg border border-border/60 bg-white p-4 text-black">
               {/* En-tête */}
               <div className="mb-2 text-center">
+                {saison && <RecuDecoTete saison={saison} />}
                 <p className="text-base font-bold tracking-[0.25em]">DRI VALÉ</p>
                 {boutiqueName && (
                   <p className="text-[11px] font-semibold text-gray-800">{boutiqueName}</p>
@@ -294,6 +298,7 @@ export function RecuPrint({
               {messageSaison && (
                 <p className="mt-1 text-center text-[11px] font-bold text-red-700">{messageSaison}</p>
               )}
+              {saison && <RecuDecoPied saison={saison} />}
               {isFeteIndependance && (
                 <p className="mt-1 text-center text-[11px] font-bold text-orange-600">
                   🇨🇮 Bonne fête d&apos;indépendance ! 🇨🇮
