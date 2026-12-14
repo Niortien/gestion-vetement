@@ -7,12 +7,14 @@ import { IconArrowRight, IconBulb, IconSearch } from "@tabler/icons-react";
 import { PageHero } from "@/components/common/PageHero";
 import { PageWrapper } from "@/components/common/PageWrapper";
 import { useAuthStore } from "@/stores/authStore";
+import { GuideVideoPlayer } from "./GuideVideoPlayer";
 import {
   BONNES_PRATIQUES,
-  GUIDE_SECTIONS,
+  GUIDE_CHAPITRES,
   JOURNEE_TYPE,
+  VIDEO_JOURNEE_TYPE,
+  type GuideChapitre,
   type GuideGroupe,
-  type GuideSection,
 } from "./guideContent";
 
 const GROUPES: GuideGroupe[] = ["Opérations", "Catalogue", "Pilotage", "Administration"];
@@ -22,20 +24,37 @@ function normaliser(texte: string): string {
   return texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-function correspond(section: GuideSection, requete: string): boolean {
+function correspond(section: GuideChapitre, requete: string): boolean {
   if (!requete) return true;
   const foin = normaliser([section.titre, section.resume, ...section.etapes, ...section.astuces].join(" "));
   return foin.includes(normaliser(requete));
 }
 
-function SectionContenu({ section }: { section: GuideSection }) {
+function Etapes({ section }: { section: GuideChapitre }) {
+  return (
+    <ol className="flex list-decimal flex-col gap-2 pl-5 text-[14px] leading-relaxed text-text">
+      {section.etapes.map((e) => (
+        <li key={e}>{e}</li>
+      ))}
+    </ol>
+  );
+}
+
+function SectionContenu({ section }: { section: GuideChapitre }) {
   return (
     <div className="flex flex-col gap-4 pb-3">
-      <ol className="flex list-decimal flex-col gap-2 pl-5 text-[14px] leading-relaxed text-text">
-        {section.etapes.map((e) => (
-          <li key={e}>{e}</li>
-        ))}
-      </ol>
+      {section.video ? (
+        <>
+          <GuideVideoPlayer video={section.video} titre={section.titre} />
+          <Accordion variant="light" isCompact className="px-0">
+            <AccordionItem key="etapes" aria-label="Voir les étapes écrites" title={<span className="text-[13px] font-semibold text-text-muted">Voir les étapes écrites</span>}>
+              <Etapes section={section} />
+            </AccordionItem>
+          </Accordion>
+        </>
+      ) : (
+        <Etapes section={section} />
+      )}
       {section.astuces.length > 0 && (
         <div className="rounded-2xl bg-accent-dim p-3.5">
           <p className="flex items-center gap-1.5 text-[13px] font-bold text-text">
@@ -63,7 +82,7 @@ export function GuideView() {
   const [requete, setRequete] = useState("");
 
   const sections = useMemo(
-    () => GUIDE_SECTIONS.filter((s) => (isAdmin || !s.adminSeulement) && correspond(s, requete)),
+    () => GUIDE_CHAPITRES.filter((s) => (isAdmin || !s.adminSeulement) && correspond(s, requete)),
     [isAdmin, requete],
   );
 
@@ -77,6 +96,9 @@ export function GuideView() {
 
       <section aria-labelledby="journee-titre" className={CARD}>
         <h2 id="journee-titre" className="font-display text-xl font-bold text-text">Une journée en cinq étapes</h2>
+        <div className="mt-4 max-w-2xl">
+          <GuideVideoPlayer video={VIDEO_JOURNEE_TYPE} titre="Une journée en cinq étapes" />
+        </div>
         <ol className="mt-4 grid gap-3 md:grid-cols-5">
           {JOURNEE_TYPE.map((e, i) => (
             <li key={e.titre} className="flex flex-col gap-1.5 rounded-2xl bg-surface-high p-3.5">

@@ -19,6 +19,28 @@ import {
 
 export type GuideGroupe = "Opérations" | "Catalogue" | "Pilotage" | "Administration";
 
+/** Vidéo courte d'un chapitre : fichier MP4 déposé dans `public/guide/videos/` (ou URL absolue). */
+export interface GuideVideo {
+  src: string;
+  /** Image affichée avant la lecture (optionnelle). */
+  poster?: string;
+  /** Durée annoncée, ex. « 45 s ». */
+  duree?: string;
+}
+
+/** Durées réelles des vidéos rendues. */
+const DUREES_VIDEOS: Record<string, string> = {
+  caisse: "29 s", sorties: "34 s", entrees: "29 s", stock: "24 s", produits: "29 s", promotions: "24 s",
+};
+
+/** Convention : la vidéo du chapitre `caisse` est `public/guide/videos/caisse.mp4`. */
+export const videoDuChapitre = (id: string): GuideVideo => ({
+  src: `/guide/videos/${id}.mp4`,
+  duree: DUREES_VIDEOS[id],
+});
+
+export const VIDEO_JOURNEE_TYPE: GuideVideo = { src: "/guide/videos/journee-type.mp4", duree: "34 s" };
+
 export interface GuideSection {
   id: string;
   groupe: GuideGroupe;
@@ -260,3 +282,15 @@ export const BONNES_PRATIQUES: string[] = [
   "Tenez les prix et les photos à jour : la vitrine affiche ce que vous saisissez ici.",
   "Déconnectez-vous en quittant un poste partagé.",
 ];
+
+/** Chapitres qui ont une vidéo dans `public/guide/videos/` (même nom que l'id du chapitre). */
+const CHAPITRES_AVEC_VIDEO = new Set(["caisse", "sorties", "entrees", "stock", "produits", "promotions"]);
+
+export interface GuideChapitre extends GuideSection {
+  video?: GuideVideo;
+}
+
+export const GUIDE_CHAPITRES: GuideChapitre[] = GUIDE_SECTIONS.map((s) => ({
+  ...s,
+  video: CHAPITRES_AVEC_VIDEO.has(s.id) ? videoDuChapitre(s.id) : undefined,
+}));
